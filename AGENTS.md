@@ -26,7 +26,7 @@ toolset and a helix fork in `pkgs/`.
 - `home/features/*.nix` — optional feature bundles gated by
   `config.dotfiles.features.*` (dev, gui, gaming).
 - `home/desktop/{gnome,hyprland}` — desktop-environment-specific modules.
-- `pkgs/tuikit/` — git submodule (github.com/chetansinghsajwan/tuikit): the toolkit and the tools, one Cargo workspace and one flake (crane, shared dependency build); `pkgs/flake.nix` re-exports its tools and the editor. `pkgs/tuikit/crates/` holds the libraries (`ui`: shared design: theme, keys, config, lists, prompts; `app`: the app runner, with the terminal, keymap, event loop and overlays; `pv`, `pick`, `files`, `git-core`, `git-panel`, `tb`, `diagnostics-panel`, `symbols-panel`); the tools in `pkgs/tuikit/tools/` are `pick`, `pv`, `files`, `tb`, `gu`, `nu` (with `core/`), `mdexport` (Markdown to PDF through Typst).
+- `pkgs/tuikit/` — git submodule (github.com/chetansinghsajwan/tuikit): the toolkit and the tools, one Cargo workspace and one flake (crane, shared dependency build); `pkgs/flake.nix` re-exports its tools and the editor. `pkgs/tuikit/crates/` holds the libraries (`ui`: shared design: theme, keys, config, lists, prompts; `app`: the app runner, with the terminal, keymap, event loop and overlays; `pv`, `pick`, `files`, `git-core`, `git-panel`, `tb`, `diagnostics-panel`, `symbols-panel`); the tools in `pkgs/tuikit/tools/` are `pick`, `pv`, `fe`, `tb`, `gu`, `nu` (with `core/`), `mdexport` (Markdown to PDF through Typst).
 - `pkgs/helix-improved/` — git submodule (github.com/chetansinghsajwan/helix-improved): the helix fork (its own workspace, tuikit as a nested submodule), built by its own flake.
 - The root `flake.nix` sets `inputs.self.submodules = true`, so Nix sees `pkgs/tuikit` and `pkgs/helix-improved` without any URL flag. Clone with `--recurse-submodules` (or run `git submodule update --init --recursive`).
 - `pkgs/tuikit/docs/ui-design.md` — the look every tool follows (colors, chrome, layout, components); `pkgs/tuikit/docs/usage-design.md` — the keys and menus.
@@ -90,7 +90,7 @@ mutate the actual machine.
   The name is what shrinks (`…`) when a row is too narrow; the columns, counts and signs beside it
   keep their place (`ui::list::fit`, built into `ui::tree::file_row`).
 - If it is unclear whether a piece of logic belongs to the toolkit or to a tool, ask before implementing. Derived presentation (the active guide scope, alignment, truncation, pinned ancestors) is the toolkit's: a tool passes content and cursor state and calls nothing extra.
-- Hidden (dot) files show by default; files that git ignores do not (`I` shows them in `files`). Actions are registered in the tool's `keys.rs`
+- Hidden (dot) files show by default; files that git ignores do not (`I` shows them in `fe`). Actions are registered in the tool's `keys.rs`
   with an id, a name, a description and default keys (`ui::keys`); users rebind them in TOML
   (`ui::config`, see `readme.md`). Follow `pkgs/tuikit/docs/usage-design.md` when adding a key.
 - Git reads through `git-core` (gix) and writes through the `git` CLI; no tool shells out

@@ -8,7 +8,7 @@
             ./docker
             ./nixpkgs
             ./clipboard
-            ./files
+            ./fe
             ./ui
             ./fonts
             ./op

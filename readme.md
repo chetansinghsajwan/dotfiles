@@ -50,7 +50,7 @@ One tool owns one domain, and the design (colors, keys, menus, previews) lives i
 | ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pv`       | previews: text, Markdown, diffs, images, audio and video details, PDF text, CSV and spreadsheet tables, directories; `pv -` reads stdin, `pv --diff` is the git pager |
 | `pick`     | fuzzy finder (files, buffers, symbols, live sources)                                                                                                                  |
-| `files`    | file explorer (`f` changes directory on exit); `files list` (alias `ll`) prints a folder as a list                                                                    |
+| `fe`       | file explorer (`f` changes directory on exit); `fe list` (alias `ll`) prints a folder as a list                                                                       |
 | `gu`       | git UI: Status (folder tree), Commits (graph, search, filters), Refs (tree, renames)                                                                                  |
 | `nu`       | network and bluetooth                                                                                                                                                 |
 | `mdexport` | Markdown to PDF (Typst, no other program): `mdexport file.md`, or `Space m e` in helix (asks for paper, fonts and size)                                               |
@@ -62,7 +62,7 @@ Keys are the same everywhere: `space` opens Quick Keys, `space space` searches e
 ### Configuration
 
 Each tool reads a TOML file, the shared `~/.config/ui/config.toml` first and then its own
-`~/.config/<tool>/config.toml` (`gu`, `files`, `nu`, `hx-ui` for the helix docks),
+`~/.config/<tool>/config.toml` (`gu`, `fe`, `nu`, `hx-ui` for the helix docks),
 which overrides it. `UI_CONFIG` and `UI_TOOL_CONFIG` name other files.
 
 ```toml
