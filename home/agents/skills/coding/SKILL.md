@@ -16,6 +16,8 @@ A repo's own conventions and `docs/style-guide.md` win over this skill. Read the
 - A doc string says what the item is for and why it exists. A line comment explains why, never what: don't restate the code.
 - Don't write decorative banners or section dividers (`// ── Section ────`). Split the file instead.
 - Prefer line comments over block comments.
+- Space code out for the human reader. Put a blank line between members that each carry a doc comment or attributes (struct fields, enum variants, trait items), and between the logical steps of a function body (setup, the work, the result). Don't pack unrelated statements into one block; a formatter keeps lines tidy but does not add this spacing.
+- Group related constants, such as a tool's exit codes, in one type (an enum or a struct with associated constants), not as loose `const`s.
 - Per-language specifics belong in `docs/style-guide.md`. This skill holds only the general rules.
 
 ## Layout
