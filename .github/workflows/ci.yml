@@ -74,7 +74,7 @@ jobs:
           name: ${{ vars.CACHIX_CACHE }}
           authToken: ${{ secrets.CACHIX_AUTH_TOKEN }}
       - name: Build
-        run: nix build .#helix .#pick .#pv .#files .#gu .#ev .#cb .#tb .#nu .#mdexport --print-build-logs
+        run: nix build .#helix .#pick .#pv .#fe .#gu .#ev .#cb .#tb .#nu .#mdexport --print-build-logs
   scan:
     name: scan
     runs-on: ubuntu-latest
