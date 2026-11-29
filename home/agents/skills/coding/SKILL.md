@@ -13,6 +13,8 @@ A repo's own conventions and `docs/style-guide.md` win over this skill. Read the
 - Add a doc string or comment, preferring doc strings, to every function, type and module, public or private, and to non-obvious constants.
 - Explain the purpose and the reason it exists, in simple language, not what each line does.
 - Use the language's own doc string convention (Rust `///`, Python docstrings, JSDoc). Don't invent one.
+- A doc string says what the item is for and why it exists. A line comment explains why, never what: don't restate the code.
+- Don't write decorative banners or section dividers (`// ── Section ────`). Split the file instead.
 - Prefer line comments over block comments.
 - Per-language specifics belong in `docs/style-guide.md`. This skill holds only the general rules.
 
