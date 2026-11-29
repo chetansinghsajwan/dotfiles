@@ -7,6 +7,8 @@
         "ci-cd"
         "coding"
         "commit-messages"
+        "python"
+        "rust"
     ];
 
     # The same skill is linked for the agents that read ~/.agents/skills (Codex) and for the ones
