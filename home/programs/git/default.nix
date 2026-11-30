@@ -188,10 +188,12 @@ in {
         services.gpg-agent = lib.mkIf isWSL {
             enable = true;
             enableSshSupport = false;
-            # pinentry-curses draws on the controlling tty, which collides with
-            # full-screen terminal UIs (broken input, corrupted redraws). WSLg
-            # provides a display, so use a GUI pinentry that pops its own window.
-            pinentry.package = pkgs.pinentry-qt;
+            # pinentry-curses draws on the controlling tty, so it garbles
+            # full-screen terminal UIs; run credential commands outside them.
+            # A GUI pinentry (pinentry-qt) was tried first, but it needs WSLg,
+            # whose weston crash-loops on a stale /tmp/.X11-unix/X0 socket
+            # after a WSL restart, leaving pinentry-qt hung with no window.
+            pinentry.package = pkgs.pinentry-curses;
         };
     };
 }
