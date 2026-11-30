@@ -35,8 +35,8 @@ function fp() {
         --preview-cmd 'ps -p {1} -o pid,ppid,user,stat,pcpu,pmem,etime,args --no-headers'
 }
 
-# fe - fuzzy environment variable search (the `ev` tool, which runs here so it sees this shell's env)
-function fe() {
+# pe - fuzzy environment variable search (the `ev` tool, which runs here so it sees this shell's env)
+function pe() {
     ev "$@"
 }
 

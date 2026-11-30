@@ -42,7 +42,7 @@ __pick_menu_dispatch() {
         "fgr   git reflog"
         "fs    text search"
         "fp    process"
-        "fe    env"
+        "pe    env"
         "fcmd  command"
         "fssh  ssh host"
     )
@@ -66,7 +66,7 @@ __pick_menu_dispatch() {
     fgr\ *) fgr ;;
     fs\ *) fs ;;
     fp\ *) fp ;;
-    fe\ *) fe ;;
+    pe\ *) pe ;;
     fcmd\ *) fcmd ;;
     fssh\ *) fssh ;;
     esac
