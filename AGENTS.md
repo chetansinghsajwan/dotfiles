@@ -90,7 +90,7 @@ mutate the actual machine.
   The name is what shrinks (`…`) when a row is too narrow; the columns, counts and signs beside it
   keep their place (`ui::list::fit`, built into `ui::tree::file_row`).
 - If it is unclear whether a piece of logic belongs to the toolkit or to a tool, ask before implementing. Derived presentation (the active guide scope, alignment, truncation, pinned ancestors) is the toolkit's: a tool passes content and cursor state and calls nothing extra.
-- Hidden (dot) files show by default; files that git ignores do not (`I` shows them in `fe`). Actions are registered in the tool's `keys.rs`
+- Hidden (dot) files show by default; files that git ignores do not (`I` shows them in `fe`). Commands are registered in the tool's `keys.rs`
   with an id, a name, a description and default keys (`ui::keys`); users rebind them in TOML
   (`ui::config`, see `readme.md`). Follow `pkgs/tuikit/docs/usage-design.md` when adding a key.
 - Git reads through `git-core` (gix) and writes through the `git` CLI; no tool shells out
