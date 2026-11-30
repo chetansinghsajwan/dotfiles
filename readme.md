@@ -63,7 +63,9 @@ Keys are the same everywhere: `space` opens Quick Keys, `space space` searches e
 
 Each tool reads a TOML file, the shared `~/.config/ui/config.toml` first and then its own
 `~/.config/<tool>/config.toml` (`gu`, `fe`, `nu`, `hx-ui` for the helix docks),
-which overrides it. `UI_CONFIG` and `UI_TOOL_CONFIG` name other files.
+which overrides it. `UI_CONFIG` and `UI_TOOL_CONFIG` name other files. `log_level` (`error`, `warn`,
+`info`, `debug`, `trace`; `UI_LOG` too) sets how much a tool writes to its log, which
+`leader L o` opens in `lv`.
 
 ```toml
 leader = "space"
