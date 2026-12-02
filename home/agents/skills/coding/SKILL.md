@@ -29,6 +29,7 @@ A repo's own conventions and `docs/style-guide.md` win over this skill. Read the
 
 - Ask who owns it. When unsure which layer or module owns a responsibility, ask rather than default to the caller.
 - Keep one shared component. Don't duplicate logic or renderers across tools. Put derived behaviour in the shared layer.
+- No silent failures. Never swallow an error, an invalid input or an impossible state: return the error, panic with the reason when it is a mistake in the code, or at least log it and show the user. This covers `let _ = fallible()`, `.ok()`, `unwrap_or_default()` on a failed read, `Err(_) => {}`, and a `continue` or early `return` on a value the user gave. A fallback to a default needs a log line and, when the user caused it, a message. A missing optional file is not an error; an unreadable one is, and a read that fails must never be treated as empty and then saved over. Cleanup, closed channels and terminal restore are the only places where ignoring the error is fine, and a comment says so.
 
 ## Naming
 
