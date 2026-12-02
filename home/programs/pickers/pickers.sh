@@ -66,7 +66,8 @@ function fssh() {
         --preview-cmd 'awk -v h={1} '\''/^Host / {p=0; for (i=2;i<=NF;i++) if ($i==h) p=1} p'\'' ~/.ssh/config'
 }
 
-# fh - fuzzy history search: bash-highlighted, numbered, with when each command last ran.
+# fh - fuzzy history search: bash-highlighted, numbered, with when each command last ran. Typing
+# filters only: the matches stay newest first instead of best match first.
 # ctrl-x deletes the highlighted command from the history file and reopens the list.
 function fh() {
     # Reads the history file directly instead of `fc -l` — fc only sees the
@@ -89,7 +90,7 @@ function fh() {
                 # Reverse in awk: BSD/macOS has no `tac`.
                 for (i = n; i >= 1; i--) if (!(cmds[i] in seen)) { seen[cmds[i]] = 1; print lines[i] }
             }' "$histfile" |
-            pick --title "Shell History" --syntax bash --numbers --timestamps --expect ctrl-x) || return $?
+            pick --title "Shell History" --syntax bash --numbers --timestamps --no-sort --expect ctrl-x) || return $?
         key=$(printf '%s\n' "$out" | head -n 1)
         cmd=$(printf '%s\n' "$out" | tail -n +2)
         if [[ $key == ctrl-x && -n $cmd ]]; then
