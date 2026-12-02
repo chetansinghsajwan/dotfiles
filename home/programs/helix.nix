@@ -90,6 +90,19 @@ in {
                     trim-trailing-whitespace = true;
                     popup-border = "all";
 
+                    # The clipboard goes through `cb` (the Windows clipboard on WSL, the system one
+                    # elsewhere), so every yank also lands in its history.
+                    clipboard-provider.custom = {
+                        yank = {
+                            command = "cb";
+                            args = ["copy"];
+                        };
+                        paste = {
+                            command = "cb";
+                            args = ["paste"];
+                        };
+                    };
+
                     # Dock panels are a feature of our fork.
                     inherit (editor) leader;
 

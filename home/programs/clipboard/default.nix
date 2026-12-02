@@ -18,8 +18,9 @@ in
         };
 
         # `cb` reads and writes the clipboard through the platform's own tools (the `cb` tool itself
-        # comes from crates.nix): wl-clipboard on Wayland and WSLg, xclip on X11, pbpaste/pbcopy on
-        # macOS (part of the system).
+        # comes from crates.nix): clip.exe and PowerShell on WSL, wl-clipboard on Wayland, xclip on
+        # X11, pbpaste/pbcopy on macOS (part of the system). `cb copy` and `cb paste` are the
+        # clipboard commands of helix and zellij.
         home.packages = clipboardTools;
 
         programs.bash.initExtra = ''
