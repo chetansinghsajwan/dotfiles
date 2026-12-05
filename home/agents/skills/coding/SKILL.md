@@ -25,6 +25,15 @@ A repo's own conventions and `docs/style-guide.md` win over this skill. Read the
 - Arrange code by intention and domain, not by size. Each concern gets its own file, even when it is a short piece of code. For example, a tool's actions go in one file and their default keys in another.
 - Keep file names short but descriptive enough, such as `binds.rs` for the default bindings. The names inside the file can be the fuller ones (`DefaultBinding`).
 
+## Control flow
+
+- Return early instead of using `else`: when a branch ends the function (`return`, `?`, `continue`), put the rest after it, not in an `else` block. This removes indentation and nesting.
+- Never treat an invalid or missing input as success. An empty command or an unset setting returns an error the user sees; it is not an `Ok` that does nothing.
+- Don't guess a default for what the user must choose (no `vi` when `$EDITOR` is unset). Fail with a message that names the setting.
+- Give a tuple or a destructured result its type when the types are not obvious from the line (`let (list, preview): (Rect, Option<Rect>) = ...`), so the reader needs no editor hints.
+- Keep one function for one step. Don't keep a thin wrapper (`draw` called only by `render`) that does nothing but forward; merge it.
+- Helpers with no tie to a tool's own state (text sniffing, quoting, opening a file) go in the shared utils, not in the tool's app file.
+
 ## Design
 
 - Ask who owns it. When unsure which layer or module owns a responsibility, ask rather than default to the caller.
