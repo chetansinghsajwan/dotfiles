@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integration Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f7f9; --card: #ffffff; --ink: #1b2230; --muted: #5d6779; --line: #dde1e8; --hdr: #dce6f4; --hdr-line: #bccbe0;
+  --band: #e7eaf0; --accent: #3f6fb5; --input: #fff8dc; --input-ink: #0000ff;
+  --hol: #b26a00; --leave: #c0392b; --wfh: #2f6db5; --radius: 10px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 Poppins, system-ui, -apple-system, "Segoe UI", sans-serif; }
+.wrap { max-width: 1500px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 22px; font-weight: 600; margin: 0 0 4px; }
+.sub { color: var(--muted); margin: 0 0 18px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; box-shadow: 0 1px 2px rgba(20,30,50,.04); }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; background: #fafbfd; }
+.stat .k { font-size: 11px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); }
+.stat .v { font-size: 18px; font-weight: 600; }
+.stat input { font: inherit; font-weight: 600; font-size: 16px; border: 1px solid #c9c9c9; border-radius: 6px; background: var(--input); color: var(--input-ink); padding: 2px 6px; width: 100%; }
+.controls { display: flex; flex-wrap: wrap; gap: 16px 28px; align-items: center; margin-top: 14px; }
+.group { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.group .lbl { font-size: 12px; color: var(--muted); margin-right: 2px; }
+.chip, button.btn { font: inherit; font-size: 13px; border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 4px 12px; cursor: pointer; color: var(--ink); }
+.chip.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+button.btn { border-radius: 8px; }
+.opt { display: flex; gap: 8px; align-items: center; border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; background: #fff; }
+.opt input[type=number] { width: 52px; font: inherit; border: 1px solid #c9c9c9; border-radius: 6px; background: var(--input); color: var(--input-ink); padding: 1px 4px; }
+.opt label { cursor: pointer; display: flex; gap: 6px; align-items: center; }
+.note { margin-top: 12px; padding: 8px 12px; border-radius: 8px; background: #eef3fb; border: 1px solid var(--hdr-line); font-size: 13px; }
+.legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 12px; font-size: 12px; color: var(--muted); align-items: center; }
+.sw { display: inline-block; min-width: 44px; text-align: center; border-radius: 4px; color: #fff; font-weight: 600; font-style: italic; font-size: 10px; padding: 1px 6px; margin-right: 6px; }
+.sw.clash { background: #fff; color: var(--leave); border: 1px solid var(--leave); font-style: normal; }
+.gantt-wrap { overflow: auto; max-height: 74vh; border: 1px solid var(--line); border-radius: var(--radius); background: #fff; }
+.g { min-width: max-content; }
+.r { display: grid; grid-template-columns: var(--cols); align-items: stretch; border-bottom: 1px solid #eef0f4; min-height: 26px; }
+.c { padding: 3px 8px; display: flex; align-items: center; min-width: 0; }
+.c.ctr { justify-content: center; text-align: center; }
+.c.lab { position: sticky; left: 0; z-index: 2; background: inherit; gap: 6px; }
+.hd { position: sticky; z-index: 5; background: var(--hdr); border-bottom: 1px solid var(--hdr-line); font-weight: 600; font-size: 12px; }
+.hd .c.lab { background: var(--hdr); }
+.hd.h1 { top: 0; } .hd.h2 { top: 26px; } .hd.h3 { top: 52px; }
+.wk { justify-content: center; border-left: 1px solid #fff; font-size: 11px; }
+.sm { font-size: 10px; font-weight: 500; color: #34415a; }
+.strip { background: #fbfcfe; }
+.strip .c.lab { background: #fbfcfe; font-size: 12px; color: var(--muted); }
+.ph { background: var(--phbg); font-weight: 600; cursor: pointer; }
+.ph .c.lab { background: var(--phbg); }
+.ph:hover { filter: brightness(.98); }
+.chev { display: inline-block; width: 12px; transition: transform .12s; font-size: 10px; }
+.collapsed .chev { transform: rotate(-90deg); }
+.tk .c.lab { padding-left: 26px; font-weight: 400; }
+.tk:hover { background: #fafbfd; }
+.cell { border-left: 1px solid #f1f3f7; font-size: 10px; font-weight: 600; justify-content: center; padding: 0; }
+.bar { border-left: 1px solid #fff; }
+.hol { background: var(--hol); color: #fff; font-style: italic; }
+.lea { background: var(--leave); color: #fff; font-style: italic; }
+.wfh { background: var(--wfh); color: #fff; font-style: italic; }
+.clash { outline: 1.5px solid var(--leave); outline-offset: -2px; position: relative; z-index: 1; }
+.warn { background: #f4c7c3 !important; }
+.muted { color: var(--muted); }
+.who { font-size: 12px; }
+h2 { font-size: 15px; font-weight: 600; margin: 0 0 8px; }
+ul.as { margin: 0; padding-left: 18px; }
+ul.as li { margin: 3px 0; }
+table.team { border-collapse: collapse; width: 100%; font-size: 13px; }
+table.team th { text-align: left; background: var(--hdr); border: 1px solid var(--hdr-line); padding: 4px 8px; font-weight: 600; }
+table.team td { border: 1px solid var(--line); padding: 4px 8px; }
+.ini { display: inline-block; min-width: 26px; text-align: center; border-radius: 4px; font-weight: 600; font-size: 11px; padding: 0 4px; }
+@media print { .controls, .gantt-wrap { max-height: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title"></h1>
+  <p class="sub" id="sub"></p>
+
+  <div class="card">
+    <div class="stats">
+      <div class="stat"><div class="k">Start</div><div class="v"><input type="date" id="start"></div></div>
+      <div class="stat"><div class="k">End</div><div class="v" id="endDate"></div></div>
+      <div class="stat"><div class="k">Working days</div><div class="v" id="days"></div></div>
+      <div class="stat"><div class="k">Weeks</div><div class="v" id="weeks"></div></div>
+      <div class="stat"><div class="k">Planned hours</div><div class="v" id="hours"></div></div>
+    </div>
+    <div class="controls">
+      <div class="group" id="optGroup"><span class="lbl">Optional phases</span></div>
+      <div class="group" id="people"><span class="lbl">Person</span></div>
+      <div class="group"><button class="btn" id="expandAll">Expand all</button><button class="btn" id="collapseAll">Collapse all</button></div>
+    </div>
+    <div class="note" id="pre"></div>
+    <div class="legend">
+      <span><span class="sw hol">HOL</span>Public holiday</span>
+      <span><span class="sw lea">LEAVE</span>Personal leave</span>
+      <span><span class="sw wfh">WFH</span>Work from home</span>
+      <span><span class="sw clash">task</span>Red outline: owner is away during the task</span>
+    </div>
+  </div>
+
+  <div class="gantt-wrap"><div class="g" id="gantt"></div></div>
+
+  <div class="card" style="margin-top:16px"><h2>Assumptions</h2><ul class="as" id="assumptions"></ul></div>
+  <div class="card"><h2>Team</h2><table class="team" id="team"></table></div>
+</div>
+
+<script>
+const DATA = /*DATA*/null;
+
+/* ---------- pure logic: same rules as the Excel plan ---------- */
+const mix = (hex, t, to) => { const n = parseInt(hex.slice(1), 16); const c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => Math.round(v * (1 - t) + to * t)); return '#' + c.map(v => v.toString(16).padStart(2, '0')).join(''); };
+const fade = (hex, t) => mix(hex, t, 255);
+const darken = (hex, t) => mix(hex, t, 0);
+const iso = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const fmt = (d, y) => d.getDate() + ' ' + d.toLocaleString('en-GB', { month: 'short' }) + (y ? ' ' + d.getFullYear() : '');
+
+function workdays(startISO, count) {            // working day n (1 = first working day on or after the start), weekends skipped
+  const out = []; let d = parse(startISO);
+  while (out.length < count) { if (d.getDay() !== 0 && d.getDay() !== 6) out.push(new Date(d)); d.setDate(d.getDate() + 1); }
+  return out;
+}
+
+function schedule(data, st) {
+  let chainEnd = 0, firstStart = null; const phases = [];
+  for (const p of data.phases) {
+    const days = p.optional ? (st.on[p.label] ? st.days[p.label] : 0) : p.days;
+    let start = null, end = null;
+    if (p.kind === 'with_first') { if (days) { start = firstStart; end = start + days - 1; } }
+    else if (p.kind === 'with_next') { if (days) { start = chainEnd + 1; end = start + days - 1; } }
+    else if (days) { start = chainEnd + 1; end = chainEnd + days; chainEnd = end; if (firstStart === null) firstStart = start; }
+    else end = chainEnd;
+    const tasks = p.tasks.map(t => {
+      let d = t.days;
+      if (t.rule) d = st.on[p.label] ? (t.rule.fixed !== undefined ? t.rule.fixed : Math.max(t.rule.min, days - t.rule.minus)) : 0;
+      const sv = (d && start !== null) ? start + t.phaseDay - 1 : null;
+      const ev = sv !== null ? sv + Math.max(1, Math.ceil(d)) - 1 : null;
+      const h = (data.resources.find(r => r.name === t.who) || { hours: 8 }).hours;
+      return { ...t, d, sv, ev, hours: d * h };
+    });
+    // red days cell: a task runs past the phase (a task marked overrunOk is exempt)
+    const checked = tasks.filter(t => !t.overrunOk);
+    const warn = start !== null && checked.some(t => t.ev !== null && t.ev > end);
+    phases.push({ ...p, d: days, start, end, tasks, warn });
+  }
+  const maxEnd = Math.max(1, ...phases.flatMap(p => [p.end || 0, ...p.tasks.map(t => t.ev || 0)]));
+  return { phases, total: chainEnd, maxEnd };
+}
+
+function slotRange(k) { return [5 * Math.floor(k / 2) + 1 + 3 * (k % 2), 5 * Math.floor(k / 2) + 3 + 2 * (k % 2)]; }
+
+function availability(data, dates, name, k) {   // HOL beats LEAVE beats WFH inside a slot
+  const [a, b] = slotRange(k); let w = false, l = false, h = false;
+  for (let n = a; n <= b && n <= dates.length; n++) {
+    const m = (data.marks[name] || {})[iso(dates[n - 1])];
+    if (m === 'H') h = true; else if (m === 'L') l = true; else if (m === 'W') w = true;
+  }
+  return h ? 'HOL' : l ? 'LEAVE' : w ? 'WFH' : '';
+}
+
+/* ---------- state and rendering ---------- */
+const state = { start: DATA.start, on: {}, days: {}, person: 'All', collapsed: new Set() };
+for (const [k, v] of Object.entries(DATA.optional)) { state.on[k] = false; state.days[k] = v.days; }
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function render() {
+  const S = schedule(DATA, state);
+  const weeks = Math.ceil(S.maxEnd / 5);
+  const dates = workdays(state.start, weeks * 5 + 5);
+  const dateOf = n => dates[n - 1];
+  const hoursAll = S.phases.reduce((s, p) => s + p.tasks.reduce((x, t) => x + t.hours, 0), 0);
+  $('endDate').textContent = fmt(dateOf(S.total || S.maxEnd), true);
+  $('days').textContent = S.total; $('weeks').textContent = Math.ceil(S.total / 5); $('hours').textContent = Math.round(hoursAll * 10) / 10;
+
+  const slots = weeks * 2;
+  const cols = `340px 112px 52px 96px 96px repeat(${slots}, 38px)`;
+  const g = $('gantt'); g.style.setProperty('--cols', cols);
+  const colorOf = t => DATA.colors[t];
+  const rows = [];
+  // headers: week dates, week numbers
+  let h = `<div class="r hd h1"><div class="c lab">Phase / Task</div><div class="c ctr">Assigned</div><div class="c ctr">Days</div><div class="c ctr">Start</div><div class="c ctr">End</div>`;
+  for (let w = 0; w < weeks; w++) h += `<div class="c wk sm" style="grid-column: span 2">${fmt(dateOf(5 * w + 1))} - ${fmt(dateOf(5 * w + 5))}</div>`;
+  h += `</div><div class="r hd h2"><div class="c lab"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div>`;
+  for (let w = 0; w < weeks; w++) h += `<div class="c wk" style="grid-column: span 2">Week ${w + 1}</div>`;
+  h += `</div>`;
+  rows.push(h);
+  // availability strip
+  const shown = DATA.resources.filter(r => state.person === 'All' || r.name === state.person);
+  for (const r of shown) {
+    let s = `<div class="r strip"><div class="c lab">Availability: ${esc(r.name)}</div><div class="c ctr"></div><div class="c"></div><div class="c"></div><div class="c"></div>`;
+    for (let k = 0; k < slots; k++) { const a = availability(DATA, dates, r.name, k); s += `<div class="c cell ${a === 'HOL' ? 'hol' : a === 'LEAVE' ? 'lea' : a === 'WFH' ? 'wfh' : ''}">${a}</div>`; }
+    rows.push(s + '</div>');
+  }
+  // phases and tasks
+  for (const p of S.phases) {
+    const vis = p.tasks.filter(t => t.d > 0 && (state.person === 'All' || t.who === state.person));
+    if (p.d === 0 && p.optional) continue;
+    if (state.person !== 'All' && !vis.length) continue;
+    const col = colorOf(p.type), collapsed = state.collapsed.has(p.label);
+    const bg = fade(col, 0.65);
+    let r = `<div class="r ph ${collapsed ? 'collapsed' : ''}" data-phase="${esc(p.label)}" style="--phbg:${bg}"><div class="c lab"><span class="chev">&#9660;</span>${esc(p.label)}</div><div class="c"></div>
+      <div class="c ctr ${p.warn ? 'warn' : ''}">${p.d}</div><div class="c ctr">${p.start ? fmt(dateOf(p.start)) : ''}</div><div class="c ctr">${p.start ? fmt(dateOf(p.end)) : ''}</div>`;
+    for (let k = 0; k < slots; k++) { const [a, b] = slotRange(k); const on = p.start && a <= p.end && b >= p.start; r += `<div class="c cell ${on ? 'bar' : ''}" ${on ? `style="background:${col}"` : ''}></div>`; }
+    rows.push(r + '</div>');
+    if (collapsed) continue;
+    for (const t of vis) {
+      const ini = (DATA.resources.find(x => x.name === t.who) || {}).initial || '';
+      const tip = esc(t.desc + (t.assume ? ' Assumptions: ' + t.assume : '') + ' | ' + t.activity + ', ' + Math.round(t.hours * 10) / 10 + ' h');
+      let tr = `<div class="r tk" style="background:#fff"><div class="c lab" title="${tip}">${esc(t.title)}</div><div class="c ctr who">${esc(t.who)}</div>
+        <div class="c ctr">${t.d}</div><div class="c ctr">${fmt(dateOf(t.sv))}</div><div class="c ctr">${fmt(dateOf(t.ev))}</div>`;
+      for (let k = 0; k < slots; k++) {
+        const [a, b] = slotRange(k); const on = a <= t.ev && b >= t.sv;
+        const away = on && t.who && ['HOL', 'LEAVE'].includes(availability(DATA, dates, t.who, k));
+        tr += `<div class="c cell ${on ? 'bar' : ''} ${away ? 'clash' : ''}" ${on ? `style="background:${fade(col, 0.6)};color:${darken(col, 0.5)}"` : ''}>${on ? ini : ''}</div>`;
+      }
+      rows.push(tr + '</div>');
+    }
+  }
+  g.innerHTML = rows.join('');
+  g.querySelectorAll('.ph').forEach(el => el.addEventListener('click', () => {
+    const l = el.dataset.phase; state.collapsed.has(l) ? state.collapsed.delete(l) : state.collapsed.add(l); render();
+  }));
+}
+
+function init() {
+  document.title = DATA.name + ' - Plan';
+  $('title').textContent = DATA.name + ' - Plan';
+  $('sub').textContent = DATA.subtitle || 'Dates follow the start date; leave and work from home are marked on the calendar dates.';
+  $('pre').textContent = DATA.preSetup;
+  $('start').value = DATA.start;
+  $('start').addEventListener('change', e => { if (e.target.value) { state.start = e.target.value; render(); } });
+  const og = $('optGroup');
+  for (const [label, o] of Object.entries(DATA.optional)) {
+    const d = document.createElement('div'); d.className = 'opt'; d.title = o.why;
+    d.innerHTML = `<label><input type="checkbox" data-opt="${esc(label)}"> ${esc(label.replace(' (optional)', ''))}</label><input type="number" min="${o.min}" value="${o.days}" data-days="${esc(label)}" title="Days if included"><span class="muted">days</span>`;
+    og.appendChild(d);
+  }
+  og.addEventListener('change', e => {
+    const t = e.target;
+    if (t.dataset.opt) state.on[t.dataset.opt] = t.checked;
+    if (t.dataset.days) state.days[t.dataset.days] = Math.max(DATA.optional[t.dataset.days].min, parseInt(t.value || 0, 10));
+    render();
+  });
+  const pg = $('people');
+  for (const name of ['All', ...DATA.resources.map(r => r.name)]) {
+    const b = document.createElement('button'); b.className = 'chip' + (name === 'All' ? ' on' : ''); b.textContent = name; b.dataset.person = name;
+    b.addEventListener('click', () => { state.person = name; pg.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.person === name)); render(); });
+    pg.appendChild(b);
+  }
+  $('expandAll').addEventListener('click', () => { state.collapsed.clear(); render(); });
+  $('collapseAll').addEventListener('click', () => { DATA.phases.forEach(p => state.collapsed.add(p.label)); render(); });
+  $('assumptions').innerHTML = DATA.assumptions.map(a => `<li>${esc(a)}</li>`).join('');
+  $('team').innerHTML = '<tr><th>Name</th><th>Role</th><th>Reliance</th><th>Hours per day</th><th>Gantt initials</th></tr>' + DATA.resources.map(r =>
+    `<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.role)}</td><td>${esc(r.reliance)}</td><td>${r.hours}</td><td><span class="ini" style="background:${fade(DATA.colors.Build, 0.6)};color:${darken(DATA.colors.Build, 0.5)}">${esc(r.initial)}</span></td></tr>`).join('');
+  render();
+}
+if (typeof window !== 'undefined' && typeof document !== 'undefined') init();
+</script>
+</body>
+</html>

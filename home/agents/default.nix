@@ -7,6 +7,7 @@
         "ci-cd"
         "coding"
         "commit-messages"
+        "gantt-plan"
         "python"
         "rust"
     ];
