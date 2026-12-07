@@ -11,7 +11,6 @@
             ./fe
             ./ui
             ./fonts
-            ./op
         ]
         ++ (llib.importDir ./.);
 }
