@@ -38,6 +38,8 @@ A repo's own conventions and `docs/style-guide.md` win over this skill. Read the
 
 - Ask who owns it. When unsure which layer or module owns a responsibility, ask rather than default to the caller.
 - Keep one shared component. Don't duplicate logic or renderers across tools. Put derived behaviour in the shared layer.
+- Give a meaning its own type. A bare `bool`, or a tuple of like types, in a public type, a variant or a return value says nothing at the call site. A fact with two states becomes an enum (`ItemKind::File` or `Folder`, not `is_dir: bool`). A pair or more becomes a struct with named fields (`Move { from, to }`, not `(PathBuf, PathBuf)`). A variant with two or more fields uses named fields too (`Created { path, kind }`). A private local flag is fine as a `bool`.
+- Put the type where the fact is made. If `create` knows whether it made a file or a folder, it returns the enum itself, so callers never convert a `bool` into it. Re-export the type for hosts and update any mirror of it in a host.
 - No silent failures. Never swallow an error, an invalid input or an impossible state: return the error, panic with the reason when it is a mistake in the code, or at least log it and show the user. This covers `let _ = fallible()`, `.ok()`, `unwrap_or_default()` on a failed read, `Err(_) => {}`, and a `continue` or early `return` on a value the user gave. A fallback to a default needs a log line and, when the user caused it, a message. A missing optional file is not an error; an unreadable one is, and a read that fails must never be treated as empty and then saved over. Cleanup, closed channels and terminal restore are the only places where ignoring the error is fine, and a comment says so.
 
 ## Naming
