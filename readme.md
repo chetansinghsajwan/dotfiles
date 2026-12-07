@@ -53,6 +53,7 @@ One tool owns one domain, and the design (colors, keys, menus, previews) lives i
 | `fe`       | file explorer (`f` changes directory on exit); `fe list` (alias `ll`) prints a folder as a list                                                                       |
 | `gu`       | git UI: Status (folder tree), Commits (graph, search, filters), Refs (tree, renames)                                                                                  |
 | `nu`       | network and bluetooth                                                                                                                                                 |
+| `op`       | open files: text in `$EDITOR`, anything else with the system opener; `op --with CMD path` picks the command                                                           |
 | `mdexport` | Markdown to PDF (Typst, no other program): `mdexport file.md`, or `Space m e` in helix (asks for paper, fonts and size)                                               |
 | helix fork | the editor, with docks that embed `files`, the git panel and the diagnostics panel                                                                                    |
 
