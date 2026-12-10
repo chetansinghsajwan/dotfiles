@@ -10,7 +10,7 @@ A single local HTML file that shows the same plan as the Excel workbook, with a 
 
 ## 2. Logic
 
-1. **Same rules as the workbook:** the page recomputes the schedule in JavaScript from `schedule-model.md`: chain phases, parallel phases (`with_first` starts with the first chain phase, `with_next` starts with the next one; `chain` is the default), task start and end, optional-phase day rules, half-week slots, availability (HOL over LEAVE over WFH in a slot), clash, and the red days cell when a task runs past its phase.
+1. **Same rules as the workbook:** the page recomputes the schedule in JavaScript from `schedule-model.md`: chain phases, parallel phases (`with_first` starts with the first chain phase, `with_next` starts with the next one; `chain` is the default), task start and end, optional-phase day rules, day columns (Monday to Friday), availability (holiday over leave over WFH in a day), clash, and the red days cell when a task runs past its phase.
 2. **Working days to dates:** a working day maps to a date from the start date, skipping weekends. Weeks are `ceil(longest end / 5)`.
 3. **The page must match the workbook:** the default schedule equals the workbook's Start day and End day for every row, and the totals match, also with an optional phase switched on.
 
@@ -18,7 +18,7 @@ A single local HTML file that shows the same plan as the Excel workbook, with a 
 
 1. **Header:** title and one line of context; a card with five stats (Start as an input, End, Working days, Weeks, Planned hours); the controls; the pre-start note; the legend.
 2. **Controls:** optional-phase switches with a days input each, person chips (All and each person), Expand all and Collapse all.
-3. **Gantt:** one scroll area with sticky header rows and a sticky first column. Columns: Phase / Task, Assigned, Days, Start, End, then two slots per week. Rows: week date range, `Week N`, one availability row per person, then phases with their tasks.
+3. **Gantt:** one scroll area with sticky header rows and a sticky first column. Columns: Phase / Task, Assigned, Days, Start, End, then one column per working day (Monday to Friday) with a box around every week; the member's initials appear only in the first cell of a bar. Rows: one availability row per person, then the three header rows (week number relative to the plan from 1, weekday in three letters, date), then phases with their tasks. The template in `reference/` still has the half-week slots and the older header; change it to this layout when an HTML plan is built.
 4. **Below the chart:** assumptions list and the team table with the initials key.
 5. **Changes tab:** a second tab beside the chart with the version history from the JSON `changes` list, newest first, same content as the workbook sheet. Not built yet: the exporter writes `changes` and `windows` when the plan sets them, but the template does not show them.
 
