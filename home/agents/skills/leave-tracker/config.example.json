@@ -1,0 +1,43 @@
+{
+  "title": "Team leave tracker",
+  "names": [
+    "Alex",
+    "Bea",
+    "Chris",
+    "Dana",
+    "Eli",
+    "Fay"
+  ],
+  "start": "2026-01-05",
+  "end": "2026-12-31",
+  "holidays": [
+    {
+      "date": "2026-01-01",
+      "name": "New Year's Day",
+      "type": "Public Holiday",
+      "source": "Example holiday list"
+    },
+    {
+      "date": "2026-04-03",
+      "name": "Good Friday",
+      "type": "Public Holiday",
+      "source": "Example holiday list"
+    },
+    {
+      "date": "2026-05-01",
+      "name": "Labour Day",
+      "type": "Public Holiday",
+      "source": "Example holiday list"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Christmas Day",
+      "type": "Public Holiday",
+      "source": "Example holiday list"
+    }
+  ],
+  "entries": [],
+  "notes": [
+    "Example data: replace the names, window and holidays with your team's."
+  ]
+}
