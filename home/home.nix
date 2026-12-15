@@ -54,7 +54,6 @@ in {
                 github-copilot-cli
                 antigravity-cli
                 codex
-                claude-code
                 tree
                 curl
                 devbox
@@ -94,6 +93,7 @@ in {
         git.enable = true;
         gitui.enable = true;
         gh.enable = true;
+        claude-code.enable = true;
         fd.enable = true;
         yt-dlp.enable = true;
         helix.enable = config.dotfiles.editor.terminal == "helix";
