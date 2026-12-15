@@ -1,6 +1,6 @@
 """The Leave Tracker sheet: names down the side, working days across, L/W codes in the cells.
 
-The layout follows the "Holidays & WFH" sheet of a plan workbook: a Days off count per
+The layout follows the "Holidays & WFH" sheet of a plan workbook: a Leave and WFH count per
 person, a header block of month, weekday and date, and a holiday row.
 
 Example:
@@ -23,15 +23,26 @@ from style import CENTER, CODE_COLORS, LEFT, Palette, make_font, solid_fill, thi
 from config import Config, working_days
 
 SHEET_NAME = "Leave Tracker"
-FIRST_DAY_COLUMN = 6
+NAME_COLUMN = 2
+BUSINESS_COLUMN = 3
+ROLE_COLUMN = 4
+LEAVE_COLUMN = 5
+WFH_COLUMN = 6
+FIRST_DAY_COLUMN = 7
 DAY_COLUMN_WIDTH = 5
 HOLIDAY_ROW_HEIGHT = 112
 NAME_ROW_HEIGHT = 24
 
-WIDTHS_BEFORE_DAYS = {1: 2, 2: 18, 3: 7, 4: 7, 5: 9}
+WIDTHS_BEFORE_DAYS = {
+    1: 2,
+    NAME_COLUMN: 18,
+    BUSINESS_COLUMN: 15,
+    ROLE_COLUMN: 10,
+    LEAVE_COLUMN: 7,
+    WFH_COLUMN: 7,
+}
 
 DEFAULT_NOTES = (
-    "Days off = leave (L) plus public holidays (H) in the window, as in the plan. Work from home is for information only.",
     "Entries sit in fixed columns: change the start date only on a blank tracker, or the entries will land on other dates.",
 )
 
@@ -84,7 +95,12 @@ def build_tracker_sheet(*, wb: Workbook, config: Config) -> list[tuple[str, date
     _write_names(
         ws=ws, config=config, last_column=last_column, last_name_row=last_name_row
     )
-    _write_team_counts(ws=ws, last_column=last_column, last_name_row=last_name_row)
+    _write_team_counts(
+        ws=ws,
+        team_business=config.team_business,
+        last_column=last_column,
+        last_name_row=last_name_row,
+    )
 
     skipped = _place_entries(ws=ws, config=config, days=days)
 
@@ -167,9 +183,9 @@ def _write_controls(*, ws: Worksheet, start: date) -> None:
         )
 
     legend = (
-        ("H", "Public holiday", 6),
-        ("L", "Personal leave", 13),
-        ("W", "Work from home", 20),
+        ("H", "Public holiday", FIRST_DAY_COLUMN),
+        ("L", "Personal leave", FIRST_DAY_COLUMN + 7),
+        ("W", "Work from home", FIRST_DAY_COLUMN + 14),
     )
     for code, text, first_column in legend:
         background, foreground = CODE_COLORS[code]
@@ -196,11 +212,19 @@ def _write_headers(*, ws: Worksheet, days: list[date], last_column: int) -> None
         for column in range(2, last_column + 1):
             ws.cell(row=row, column=column).fill = solid_fill(color=Palette.BAND)
 
-    labels = ((2, "Name"), (3, "Leave"), (4, "WFH"), (5, "Days off"))
+    labels = (
+        (NAME_COLUMN, "Name"),
+        (BUSINESS_COLUMN, "Business"),
+        (ROLE_COLUMN, "Role"),
+        (LEAVE_COLUMN, "Leave"),
+        (WFH_COLUMN, "WFH"),
+    )
     for column, text in labels:
         cell = ws.cell(row=TrackerRows.DATE, column=column, value=text)
         cell.font = make_font(size=9, bold=True, color=Palette.MUTED)
-        cell.alignment = LEFT if column == 2 else CENTER
+        cell.alignment = (
+            LEFT if column in (NAME_COLUMN, BUSINESS_COLUMN, ROLE_COLUMN) else CENTER
+        )
 
     holiday_color = CODE_COLORS["H"][1]
     for index in range(len(days)):
@@ -249,21 +273,9 @@ def _write_headers(*, ws: Worksheet, days: list[date], last_column: int) -> None
             textRotation=90, horizontal="center", vertical="center"
         )
 
-    first_letter, last_letter = (
-        get_column_letter(FIRST_DAY_COLUMN),
-        get_column_letter(last_column),
-    )
     label = ws.cell(row=TrackerRows.HOLIDAY, column=2, value="Public holiday")
     label.font = make_font(size=9, bold=True, color=holiday_color)
     label.alignment = LEFT
-
-    count = ws.cell(
-        row=TrackerRows.HOLIDAY,
-        column=5,
-        value=f'=COUNTIF({first_letter}{TrackerRows.HOLIDAY}:{last_letter}{TrackerRows.HOLIDAY},"?*")',
-    )
-    count.font = make_font(size=9, bold=True, color=holiday_color)
-    count.alignment = CENTER
 
     for column in range(2, last_column + 1):
         ws.cell(row=TrackerRows.HOLIDAY, column=column).border = Border(
@@ -280,22 +292,30 @@ def _write_names(
         get_column_letter(FIRST_DAY_COLUMN),
         get_column_letter(last_column),
     )
-    for offset, name in enumerate(config.names):
+    for offset, person in enumerate(config.people):
         row = TrackerRows.FIRST_NAME + offset
         day_range = f"{first_letter}{row}:{last_letter}{row}"
 
-        name_cell = ws.cell(row=row, column=2, value=name)
-        name_cell.font = make_font(bold=True)
+        # A business with its own colour shows it on the name and the business, so a guest team stands out.
+        name_cell = ws.cell(row=row, column=NAME_COLUMN, value=person.name)
+        name_cell.font = make_font(bold=True, color=person.color or Palette.INK)
         name_cell.alignment = LEFT
 
-        ws.cell(row=row, column=3, value=f'=COUNTIF({day_range},"L")')
-        ws.cell(row=row, column=4, value=f'=COUNTIF({day_range},"W")')
-        ws.cell(row=row, column=5, value=f"=C{row}+$E${TrackerRows.HOLIDAY}")
-        for column in (3, 4, 5):
+        business_cell = ws.cell(
+            row=row, column=BUSINESS_COLUMN, value=person.business or None
+        )
+        business_cell.font = make_font(size=9, color=person.color or Palette.MUTED)
+        business_cell.alignment = LEFT
+
+        role_cell = ws.cell(row=row, column=ROLE_COLUMN, value=person.role or None)
+        role_cell.font = make_font(size=9, color=Palette.MUTED)
+        role_cell.alignment = LEFT
+
+        ws.cell(row=row, column=LEAVE_COLUMN, value=f'=COUNTIF({day_range},"L")')
+        ws.cell(row=row, column=WFH_COLUMN, value=f'=COUNTIF({day_range},"W")')
+        for column in (LEAVE_COLUMN, WFH_COLUMN):
             cell = ws.cell(row=row, column=column)
-            cell.font = make_font(
-                bold=column == 5, color=Palette.INK if column == 5 else Palette.MUTED
-            )
+            cell.font = make_font(color=Palette.MUTED)
             cell.alignment = CENTER
 
         for column in range(2, last_column + 1):
@@ -307,8 +327,16 @@ def _write_names(
 
 
 @beartype
-def _write_team_counts(*, ws: Worksheet, last_column: int, last_name_row: int) -> None:
-    """Write the two rows under the names that count who is on leave and who is WFH each day."""
+def _write_team_counts(
+    *, ws: Worksheet, team_business: str, last_column: int, last_name_row: int
+) -> None:
+    """Write the two rows under the names that count who is on leave and who is WFH each day.
+
+    With a `team_business`, only people of that business are counted, so guests such as a
+    client's contacts show in the grid but not in the team's numbers.
+    """
+    business_letter = get_column_letter(BUSINESS_COLUMN)
+    business_range = f"${business_letter}${TrackerRows.FIRST_NAME}:${business_letter}${last_name_row}"
     rows = (
         (last_name_row + 1, "L", "Team on leave"),
         (last_name_row + 2, "W", "Team WFH"),
@@ -320,11 +348,13 @@ def _write_team_counts(*, ws: Worksheet, last_column: int, last_name_row: int) -
 
         for column in range(FIRST_DAY_COLUMN, last_column + 1):
             letter = get_column_letter(column)
-            cell = ws.cell(
-                row=row,
-                column=column,
-                value=f'=COUNTIF({letter}{TrackerRows.FIRST_NAME}:{letter}{last_name_row},"{code}")',
+            day_range = f"{letter}{TrackerRows.FIRST_NAME}:{letter}{last_name_row}"
+            formula = (
+                f'=COUNTIFS({day_range},"{code}",{business_range},"{team_business}")'
+                if team_business
+                else f'=COUNTIF({day_range},"{code}")'
             )
+            cell = ws.cell(row=row, column=column, value=formula)
             cell.number_format = "0;;;"
             cell.font = make_font(size=9, bold=True, color=CODE_COLORS[code][1])
             cell.alignment = CENTER

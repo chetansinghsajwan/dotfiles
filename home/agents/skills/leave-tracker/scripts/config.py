@@ -21,6 +21,16 @@ ENTRY_CODES = ("L", "W")
 
 
 @dataclass(frozen=True)
+class Person:
+    """One team member: the name entries refer to, plus the optional business, role and name colour."""
+
+    name: str
+    business: str = ""
+    role: str = ""
+    color: str = ""
+
+
+@dataclass(frozen=True)
 class Holiday:
     """One public holiday on the Holidays sheet."""
 
@@ -45,12 +55,18 @@ class Config:
     """Everything a tracker is built from."""
 
     title: str
-    names: tuple[str, ...]
+    people: tuple[Person, ...]
     start: date
     end: date
     holidays: tuple[Holiday, ...]
     entries: tuple[Entry, ...]
     notes: tuple[str, ...]
+    team_business: str = ""
+
+    @property
+    def names(self) -> tuple[str, ...]:
+        """The team members' names, in row order."""
+        return tuple(person.name for person in self.people)
 
 
 @beartype
@@ -77,6 +93,32 @@ def working_days(*, start: date, end: date) -> list[date]:
 
 
 @beartype
+def _parse_person(
+    *, item: str | dict[str, Any], business_colors: dict[str, str]
+) -> Person:
+    """Turn one `names` item, a plain name or an object, into a `Person`.
+
+    The name colour comes from `business_colors` by the person's business, so a whole
+    business shares one colour; a person with no entry there keeps the default ink.
+
+    Example:
+        >>> _parse_person(item="Asha", business_colors={})
+        Person(name='Asha', business='', role='', color='')
+        >>> _parse_person(item={"name": "Jo", "business": "Acme", "role": "PoC"}, business_colors={"Acme": "0F766E"}).color
+        '0F766E'
+    """
+    if isinstance(item, str):
+        return Person(name=item)
+    business = item.get("business", "")
+    return Person(
+        name=item["name"],
+        business=business,
+        role=item.get("role", ""),
+        color=business_colors.get(business, ""),
+    )
+
+
+@beartype
 def parse_config(*, raw: dict[str, Any]) -> Config:
     """Turn the decoded JSON into a checked `Config`.
 
@@ -93,9 +135,14 @@ def parse_config(*, raw: dict[str, Any]) -> Config:
             ...
         ValueError: config "names" must list at least one team member
     """
-    names = tuple(raw.get("names", []))
-    if not names:
+    business_colors = raw.get("business_colors", {})
+    people = tuple(
+        _parse_person(item=item, business_colors=business_colors)
+        for item in raw.get("names", [])
+    )
+    if not people:
         raise ValueError('config "names" must list at least one team member')
+    names = tuple(person.name for person in people)
 
     start = date.fromisoformat(raw["start"])
     end = date.fromisoformat(raw["end"])
@@ -132,12 +179,13 @@ def parse_config(*, raw: dict[str, Any]) -> Config:
 
     return Config(
         title=raw.get("title", "Team leave tracker"),
-        names=names,
+        people=people,
         start=start,
         end=end,
         holidays=holidays,
         entries=tuple(entries),
         notes=tuple(raw.get("notes", [])),
+        team_business=raw.get("team_business", ""),
     )
 
 

@@ -21,8 +21,8 @@ Files:
 ## Process
 
 1. **Config:** start from the planner's local config in `.agents-local/leave-tracker/config.json`
-   (git-ignored, holds the real leave), or copy `config.example.json`. Keys: `title`, `names`,
-   `start`, `end`, `holidays` (`date`, `name`, `type`, `source`), `entries` (`name`, `code` L or W,
+   (git-ignored, holds the real leave), or copy `config.example.json`. Keys: `title`, `names` (plain names, or objects with `name`, `business`, `role`),
+   `team_business`, `business_colors`, `start`, `end`, `holidays` (`date`, `name`, `type`, `source`), `entries` (`name`, `code` L or W,
    `from`, `to`), `notes`.
 2. **Build:** run `build.py` with the config and an output path. It prints every entry day that
    fell outside the window; tell the user about those, never drop them silently.
@@ -33,8 +33,11 @@ Files:
 
 ## Layout
 
-- **Follows a plan workbook's Holidays & WFH sheet** (the `gantt-plan` skill): Name and Days off
-  on the left, weeks of working days across, one row per person. Do not turn it into a list or a
+- **People:** Name, Business and Role columns come first. A business listed in `business_colors`
+  shows its colour on the name and business, so guests such as a client's contacts stand out.
+  With `team_business` set, the Team on leave and Team WFH rows count only that business.
+- **Follows a plan workbook's Holidays & WFH sheet** (the `gantt-plan` skill): Name, Business, Role and
+  Leave on the left, weeks of working days across, one row per person. Do not turn it into a list or a
   log.
 - **Design:** modern, with its own palette and Segoe UI. Do not apply an organisation's Office
   template or brand colours to it unless asked.
@@ -45,8 +48,7 @@ Files:
 - **Holiday row:** shows each holiday's name, rotated 90 degrees, looked up from the Holidays
   sheet by date; the column is shaded. It scrolls with the names, while the title and date header
   stay frozen.
-- **Counts:** per person Leave (L), WFH (W) and Days off = leave + public holidays in the window,
-  as in the plan. Two rows under the names count the team on leave and WFH each day. Today's
+- **Counts:** per person Leave (L) and WFH (W). Two rows under the names count the team on leave and WFH each day. Today's
   column is highlighted and each Monday has a divider.
 - **Holidays sheet:** fixed rows 6 to 80, a date, name, type, weekday and source. New holidays go
   in the spare rows and appear on the tracker.
@@ -55,8 +57,7 @@ Files:
 
 - **Entries sit in fixed columns.** Changing the start date shifts the dates but not the typed
   L and W, so re-date by editing the config and rebuilding.
-- **Do not mark L on a public holiday.** Days off adds the holiday count, so L on the same day
-  counts it twice. Leave the holiday as H and say so.
+- **Do not mark L on a public holiday.** The day is already H, so leave it as H and say so.
 - **Weekend holidays** are listed on the Holidays sheet but have no column.
 - **Do not guess data.** Holidays come from the holiday list the user names for each year;
   leave and WFH from the user or from a plan's Holidays & WFH sheet. If people work in different
