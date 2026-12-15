@@ -40,7 +40,7 @@
 - Add editorconfig.
 - Add docs/style-guide.md specifying the style. It is the source of truth for style, and the repo's own AGENTS.md links to it.
 - Add the required kinds of vulnerability scanner (see Tool Choices).
-- Use git hooks that call Taskfile tasks. Pre-commit runs `fmt` and `check`, commit-msg verifies Conventional Commits, pre-push runs `check` and `test`.
+- Use git hooks that call Taskfile tasks. Pre-commit runs `fmt` and `check` (quick checks only), commit-msg verifies Conventional Commits, pre-push runs `test` and `scan` only when pushing the main branch.
 - Add a formatter and a linter for every language used in the project. If no good linter exists for a language, record that in docs/style-guide.md.
 
 ## Taskfile
@@ -51,7 +51,7 @@
   - `fmt`: format the code.
   - `test`: run the tests.
   - `scan`: run the vulnerability scanners.
-  - `check`: run the fmt check and every linter. Pre-commit, CI and pre-push call it.
+  - `check`: run the fmt check and every linter. Pre-commit and CI call it.
 - Make `setup`, `fmt`, `check` and `test` mandatory when the repo has code. Make `scan` mandatory when it has dependencies. Add other tasks for any other repeatable action.
 - Make bare `task` list the available tasks.
 - Hooks and CI call these tasks, never the raw tools, so there is one source of truth. CI runs `check`, `test` and `scan`.
