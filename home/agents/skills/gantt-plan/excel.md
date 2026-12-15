@@ -25,7 +25,7 @@ Column A and row 1 are empty on every sheet; content starts at B2. Tab colours: 
 
 ## 2a. Options added for Calculo (per entity, absent means the old layout)
 
-1. **`subitems`:** `{(phase, task): [name or (name, description)]}` checklist rows under a task: no days or hours, they show the task's owner and dates.
+1. **`subitems`:** `{(phase, task): [name or (name, description)]}` checklist rows under a task: no days or hours, they show the task's owner and dates. A row may be `(name, description, who, hours)`: it then has its own owner and hours (Days = hours / the owner's hours a day, an input) and counts in that person's planned hours. The task above it is a summary: its owner text is free (for example `Mohan, Vignesh`, with the same text in `initials` so the bar shows `MO VI`), its Days are the elapsed time, and its Estimate (h) is the sum of the rows, so nothing is counted twice.
 2. **`risk`:** `{(phase, task): (fraction, comment)}` adds Risk % (input, percent) and Risk comment (input) columns before Description. Every task row gets the input cells, blank unless set.
 3. **`opt_on`, `opt_task_days`:** optional phases On by default (give days in `phase_days` and task days in `edits`) and a formula override for an optional task.
 4. **Short tasks:** an hour is a fraction of the owner's day (1 h at 6 h a day is 1/6); the Days cell shows it as a fraction (`# ??/??`, so 1/6 and 1/12) and the estimate shows the hours. It still occupies one day of the timeline.
@@ -34,6 +34,10 @@ Column A and row 1 are empty on every sheet; content starts at B2. Tab colours: 
 7. **Sub task names use normal casing** (Aged WIP, Employee history), not table or file names; the description says what each is.
 8. **`est_left`:** Estimate (h) sits in the left block between Assigned To and Days (it is the formula days x the owner's hours), so the hours read beside the person. The right-hand block starts at Type.
 9. **`legend`:** a Legend block on the Overview under Global assumptions: a sample cell and a line for each style (input, calculated, phase colours with the phases in each, task bar, sub task, H, L, W, clash outline, red Days cell). Add a line when a new style is added.
+10. **`oversight`:** `{(phase, task): (oversight, watch and learn)}` adds two input columns after Assigned To in the left block: Oversight (the person who oversees the task) and Watch and learn (the person who watches it to learn how it is done). Yellow input cells with blue text and a dropdown of the resource names; blank unless set. They count in no hours and move no dates, and the owner's tasks still carry the time. The Overview input legend line names them and a Global assumptions sentence explains them. Check that the overseer and the learner are not on leave or holiday on the task days. Every column to their right moves: build formulas from the column variables (`LEFT` counts the columns added to the left block).
+11. **`deps_left`** (needs `deps`): Depends on and Depends on task sit in the left block, after Assigned To (and after Oversight and Watch and learn when set), instead of after the timeline. The left block gets wider, so the timeline starts further right.
+12. **`add_before`:** `[(phase, task before, (phase, task, days, phase_day, who, description))]` inserts a task directly before another task of the phase (`add_tasks` adds after the last task, `add_first` before the first; `add_first` puts each row at the front, so list the rows in reverse order, and `add_before` cannot name a task that `add_first` adds, because `add_before` runs first). IDs follow the sheet order, so every later ID in the phase moves. A checklist (`subitems`) under a new task needs names that differ from the checklist of its neighbour in the same phase ("Copy <tool>" beside "<tool>"), because the ID lookup is by phase and name.
+13. **`hol_weeks`:** the weeks the Holidays calendar holds (default 14, 70 working days). Raise it for a longer plan; the build stops with "grow HOL_WEEKS" otherwise.
 
 ## 3. Changes sheet
 
@@ -88,7 +92,9 @@ Run this on the saved file (openpyxl) before reporting a workbook done, and afte
 
 1. **The user's saved file wins.** Read it, update the generator to match, generate into `generated/` and compare (target 0 differences). Do not overwrite the user's file.
 2. **A hand-edited working file is never regenerated.** Patch it in place, and keep a backup first. In-place edits with openpyxl drop formatting rules and cached values; for small changes patch the XML (sheet XML, shared strings, styles) instead, and say so.
-3. **Excel re-saves cosmetic differences** (row heights, number-format escapes). Compare values and formulas, not those.
+3. **Excel re-saves cosmetic differences** (row heights, number-format escapes, the quotes round a sheet name in a formula such as `='Changes'!$B$6`). Compare values and formulas, not those.
+4. **The user may edit the generated file, the shared copy or both,** and may have one open while you work. Before every rebuild: look for the Excel lock file (`~$name.xlsx`) next to each file, copy each file aside, compare it with the last build (every sheet, both ways, so an added or a cleared cell shows), take each edit into the generator, rebuild, and check the new build equals the user's file apart from the changes you added on purpose. Only then replace a file, and say where the backup is. Writing over a file the user has just saved loses their edits.
+5. **A Changes row for an accepted edit:** an owner, oversight or allocation the user typed in the workbook is a change to the plan like any other: add the row (area, what, impact) when accepting it.
 
 ## 7. Reply
 
