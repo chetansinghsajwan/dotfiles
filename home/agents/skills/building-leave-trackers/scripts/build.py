@@ -8,7 +8,7 @@ Usage:
     uv run build.py CONFIG.json OUT.xlsx
 
 Example:
-    uv run build.py ../config.example.json tracker.xlsx
+    uv run build.py ../assets/config.example.json tracker.xlsx
 """
 
 import sys
@@ -27,7 +27,7 @@ def main(*, config_path: Path, out_path: Path) -> int:
     """Write the workbook and report any leave days that are not on the grid.
 
     Args:
-        config_path: JSON config (see `config.example.json`).
+        config_path: JSON config (see `assets/config.example.json`).
         out_path: Where to write the .xlsx.
 
     Returns:

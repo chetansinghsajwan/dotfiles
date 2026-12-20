@@ -4,12 +4,13 @@
     # Skills kept in this repo. Skills installed with `npx skills add` are not listed here, so
     # they stay writable and unmanaged.
     skills = [
-        "ci-cd"
-        "coding"
-        "commit-messages"
-        "gantt-plan"
-        "python"
-        "rust"
+        "building-gantt-plans"
+        "building-leave-trackers"
+        "writing-ci-cd-pipelines"
+        "writing-code"
+        "writing-commit-messages"
+        "writing-python"
+        "writing-rust"
         "writing-skills"
     ];
 

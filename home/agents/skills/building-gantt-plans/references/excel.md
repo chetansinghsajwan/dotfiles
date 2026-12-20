@@ -1,5 +1,22 @@
 # Excel Plan
 
+Contents:
+
+-
+  1. Sheets, in order
+-
+  2. Plan sheet, and 2a. its per-entity options
+-
+  3. Changes sheet
+-
+  4. Formulas
+-
+  5. Verify, and 5a. consistency scan
+-
+  6. Working in a file the user edits
+-
+  7. Reply
+
 How the schedule model is built as a workbook. Tooling: `xlsxwriter` (`uv run --with xlsxwriter`) to write, `openpyxl` to verify.
 
 ## 1. Sheets, in order
@@ -55,7 +72,7 @@ Column A and row 1 are empty on every sheet; content starts at B2. Tab colours: 
 10. **Impact is a number:** take End date and Working days from the built plan, never estimate them.
 11. **Renames and detail rows:** optional plan-definition keys. `renames` ({old phase: new phase}) renames a phase in one plan only; `edits` and `phase_days` keep the old name. `subitems` ({(phase, task): [names]}) adds detail rows under a task: no days, hours or bar of their own, they show the task's dates and owner, indented in italics and grouped one level deeper. Use them for a list of what a task covers that needs no time of its own.
 12. **Per-entity options (several plans from one generator):** each entity in the generator can set `start`, `resources`, `hours`, `initials`, `wfh`, `leave`, `holidays`, `assumptions`, `pre_setup`, `opt_why`, `theme`, `marks` (the availability text, H L W), `daily` (the daily timeline), `drop` ([(phase, task)]), `add_tasks` ([(phase, task, days, phase_day, who, description)]) and, in `edits`, `name` and `desc` besides `days`, `off`, `who`. Everything an option leaves out keeps the value the finalised plan uses, so adding an entity or an option never changes a finished workbook. A function that applies the entity (`apply_entity`) resets the module globals and derives everything that depends on the number of people: the Overview name and hours ranges, the Holidays grid and name ranges, the optional-phase rows, the first plan row and the header row. Never hard-code those counts.
-13. **Calendar source:** holidays, leave and WFH in the plan definition come from the source the user names (see `schedule-model.md` section 4); put a comment with that source above them.
+13. **Calendar source:** holidays, leave and WFH in the plan definition come from the source the user names (schedule model, section 4); put a comment with that source above them.
 
 ## 4. Formulas
 

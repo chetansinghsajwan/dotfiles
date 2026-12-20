@@ -31,7 +31,7 @@ Colours and tokens for the plan. The generator holds them in a theme dict (a new
 
 ## 3. HTML plan
 
-Same phase colours and fade values as the workbook. Page tokens: background #f6f7f9, card white with border #dde1e8 and radius 10px, ink #1b2230, muted #5d6779, header fill #dce6f4 with border #bccbe0, input #fff8dc with blue text, availability fills #b26a00, #c0392b and #2f6db5, Poppins 14px. See `html.md`.
+Same phase colours and fade values as the workbook. Page tokens: background #f6f7f9, card white with border #dde1e8 and radius 10px, ink #1b2230, muted #5d6779, header fill #dce6f4 with border #bccbe0, input #fff8dc with blue text, availability fills #b26a00, #c0392b and #2f6db5, Poppins 14px.
 
 ## 4. Other themes and what was learned
 

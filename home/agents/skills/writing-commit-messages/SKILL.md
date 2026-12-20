@@ -1,9 +1,9 @@
 ---
-name: commit-messages
-description: Write Conventional Commits messages. Use when writing, amending, reviewing or suggesting a commit message, or when asked to commit.
+name: writing-commit-messages
+description: Writes Conventional Commits messages. Use when writing, amending, reviewing or suggesting a commit message, or when asked to commit.
 ---
 
-# Commit Messages
+# Writing Commit Messages
 
 Follow Conventional Commits 1.0. If a repo has its own commit config (cog.toml, commitlint), read it first and follow it.
 
@@ -17,10 +17,10 @@ Follow Conventional Commits 1.0. If a repo has its own commit config (cog.toml, 
 [footer(s)]
 ```
 
-- **Description:** Imperative, lowercase unless a name needs casing, no period, about 72 characters or less. Say the outcome, not "update stuff".
-- **Scope:** The area or tool touched, such as `kanata`, `zellij` or `deps`. Omit it for repo-wide changes. Reuse scopes already in the repo's history.
-- **Body:** Only for reasoning the diff doesn't show, a breaking change or a migration. Wrap at 72 and explain why, not what.
-- **Footers:** `Token: value` or `Token #value`. Use `Fixes #n` to close an issue and `Refs #n` for context only.
+- Write the description in the imperative, lowercase unless a name needs casing, with no period and at most 72 characters. Say the outcome, not "update stuff".
+- Name the area or tool touched as the scope, such as `kanata`, `zellij` or `deps`. Omit the scope for repo-wide changes. Reuse scopes already in the repo's history.
+- Add a body only for reasoning the diff doesn't show, a breaking change or a migration. Wrap it at 72 characters and explain why, not what.
+- Write footers as `Token: value` or `Token #value`. Use `Fixes #n` to close an issue and `Refs #n` for context only.
 
 ## Choosing the type
 
@@ -46,21 +46,20 @@ feat(cli)!: drop the legacy flag
 BREAKING CHANGE: `--old` is removed, use `--new`.
 ```
 
-## Details
+## Formatting the message text
 
 - Wrap code identifiers (functions, flags, files) in backticks.
 - Wrap `@`-prefixed tokens that are not user mentions in backticks, such as `@types/node`. A bare `@name` pings a GitHub user.
 - Flake input or submodule bumps: `build(deps): bump <name> (<what changed>)`. Name the notable change, not the hash.
-- One coherent change per commit. If the diff mixes unrelated changes, say so and suggest splitting.
 
 ## Workflow
 
-1. Read the staged diff, or the working tree diff if nothing is staged.
+1. Read the staged diff, or the working tree diff if nothing is staged. Make each commit one coherent change: if the diff mixes unrelated changes, say so and suggest splitting.
 2. Pick the type, scope and description.
 3. If the repo has a verifier (cocogitto `cog verify`, commitlint), validate the message before presenting it.
 4. When asked for a message, output only the message. If the impact is unclear, give two options and the consequence of each.
 
-## Rules
+## Commit safety rules
 
 - Commit only when asked.
 - Never amend, force-push or skip hooks (`--no-verify`) unless asked.

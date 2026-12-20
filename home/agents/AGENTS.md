@@ -59,11 +59,11 @@
 
 ## Coding
 
-- Use the coding skill when writing, changing, structuring, naming or reviewing code. It holds the comment, file layout, design and naming rules.
+- Use the writing-code skill when writing, changing, structuring, naming or reviewing code. It holds the comment, file layout, design and naming rules.
 
 ## CI/CD
 
-- Use the ci-cd skill when writing, changing or reviewing a pipeline.
+- Use the writing-ci-cd-pipelines skill when writing, changing or reviewing a pipeline.
 
 ## Temp Files
 
@@ -113,7 +113,7 @@
 - Git hooks: lefthook.
 - Formatter runner: treefmt, so `task fmt` is one command for every language.
 - Spell check: typos.
-- Commit messages: Conventional Commits, written with the commit-messages skill and verified by cocogitto (`cog verify`). Cocogitto also generates changelogs.
+- Commit messages: Conventional Commits, written with the writing-commit-messages skill and verified by cocogitto (`cog verify`). Cocogitto also generates changelogs.
 - Vulnerability scanners: osv-scanner for dependencies, gitleaks for secrets, semgrep for SAST, trivy for containers and IaC.
 - Per language:
   - GitHub Actions: actionlint for syntax, zizmor (`--offline`) for security.
