@@ -36,3 +36,7 @@ target/
 .config/hk.local.pkl
 hk.local.pkl
 .config/options-local.nix
+
+# Python bytecode
+__pycache__/
+*.pyc

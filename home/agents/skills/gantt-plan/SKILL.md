@@ -29,3 +29,5 @@ Files:
 10. **Layout changes go in rounds:** the user checks the sheet in Excel and sends a screenshot; expect to refine edges, lines and colours, and write each rule into the skill as it is settled.
 11. **Column A stays padding** on every sheet. A new column goes after A, and everything to its right shifts; build formulas from column variables, never letters.
 12. **Checks find columns by header name,** because the column letters move with the entity's options (`excel.md` section 5).
+13. **A conditional-format border needs all four sides:** a side left out clears the cell's own border (`excel.md` section 4 item 7).
+14. **A template for the team** is the latest plan with the entity's content removed, built from the generator (`excel.md` section 2a item 15), never a hand-edited copy of a finished plan.
