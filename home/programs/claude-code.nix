@@ -1,4 +1,8 @@
-{pkgs, ...}: let
+{
+    lib,
+    pkgs,
+    ...
+}: let
     ponytailSrc = pkgs.fetchFromGitHub {
         owner = "DietrichGebert";
         repo = "ponytail";
@@ -21,7 +25,25 @@
             ${ponytailSrc}/.claude-plugin/plugin.json > $out/.claude-plugin/plugin.json
     '';
 in {
+    # `rtk gain` shows the tokens saved.
+    home.packages = [pkgs.rtk];
+
     programs.claude-code = {
+        # rtk rewrites Bash commands (`git status` to `rtk git status`) to cut the output tokens.
+        # The hook is declared here instead of `rtk init -g`, which would edit the settings file
+        # Home Manager owns.
+        settings.hooks.PreToolUse = [
+            {
+                matcher = "Bash";
+                hooks = [
+                    {
+                        type = "command";
+                        command = "${lib.getExe pkgs.rtk} hook claude";
+                    }
+                ];
+            }
+        ];
+
         # Plugins are loaded from the Nix store and pinned by commit, so they are on in every
         # session and need no `/plugin install`. Bump `rev` and `hash` to update one.
         plugins = {
