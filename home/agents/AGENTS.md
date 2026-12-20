@@ -1,6 +1,6 @@
 # Response Style
 
-- Keep answers concise and direct. Lead with the answer or recommendation, no preamble, filler or recap, about 5 points per section at most.
+- Keep answers concise and direct. Lead with the answer or recommendation, no preamble, filler or recap, at most 5 points per section.
 - Answer in points. Number them only when there are 2 or more.
 - Number the section headings (1, 2, 3...) and the points under each heading with sub-numbers (1.1, 1.2, 2.1...). Numbering restarts at 1 in each new reply and the points restart under each heading, so I can refer to a point by its number. A reply with a single section numbers its points 1, 2, 3...
 - Group points under short bold section headings.
@@ -30,22 +30,22 @@
 ## Dev Environment
 
 - These rules are for my repos. In repos I don't own, follow their conventions.
-- Scale to repo size. A small or personal repo needs only the dev env, editorconfig, a formatter and a taskfile with `fmt`. The rules below apply in full to larger repos.
-- Keep one dev environment manager per repo. If a repo already has one, keep it and don't add a second.
+- Scale to repo size. A repo with one language and no CI/CD pipeline is small, and needs only the dev env, editorconfig, a formatter and a Taskfile with `fmt`. The rules below apply in full to every other repo.
+- Keep one dev env manager per repo. If a repo already has one, keep it and don't add a second.
 - Pick the manager by the priority in Tool Choices. Drop to the next only when the higher one doesn't fit, for example devbox if the team is not on Nix, devcontainer if the repo must run in Codespaces.
-- Use the dev env wherever dev tools are needed. For example, CI/CD.
+- Use the dev env wherever dev tools are needed, including CI/CD.
 
 ## Repo Tooling
 
 - Add editorconfig.
 - Add docs/style-guide.md specifying the style. It is the source of truth for style, and the repo's own AGENTS.md links to it.
 - Add the required kinds of vulnerability scanner (see Tool Choices).
-- Use git hooks that call Taskfile tasks. Pre-commit runs `fmt` and `check` (quick checks only), commit-msg verifies Conventional Commits, pre-push runs `test` and `scan` only when pushing the main branch.
-- Add a formatter and a linter for every language used in the project. If no good linter exists for a language, record that in docs/style-guide.md.
+- Use git hooks that call Taskfile tasks. Pre-commit runs `fmt` and `check`, never `test` or `scan`, commit-msg verifies Conventional Commits, pre-push runs `test` and `scan` only when pushing the main branch.
+- Add a formatter and a linter for every language used in the repo. If no good linter exists for a language, record that in docs/style-guide.md.
 
 ## Taskfile
 
-- Add a taskfile.
+- Add a Taskfile.
 - Use these task names, so `task <name>` works the same in every repo:
   - `setup`: install dependencies and prepare the repo. It does not install the dev env manager itself.
   - `fmt`: format the code.
@@ -57,19 +57,19 @@
 - Hooks and CI call these tasks, never the raw tools, so there is one source of truth. CI runs `check`, `test` and `scan`.
 - Run the tasks inside the dev env.
 
-## Coding
+## Writing code
 
 - Use the writing-code skill when writing, changing, structuring, naming or reviewing code. It holds the comment, file layout, design and naming rules.
 
-## CI/CD
+## Writing CI/CD pipelines
 
 - Use the writing-ci-cd-pipelines skill when writing, changing or reviewing a pipeline.
 
 ## Temp Files
 
-- Use `.tmp` in the project root for temporary files.
+- Use `.tmp` in the repo root for temporary files.
 - Add `.tmp` to `.gitignore` and to the formatter and linter excludes.
-- In background jobs, use `$CLAUDE_JOB_DIR/tmp` instead. It wins over `.tmp`.
+- In a background job where the agent sets a job temp directory (Claude Code: `$CLAUDE_JOB_DIR/tmp`), use that instead. It wins over `.tmp`.
 
 ## User Local Instructions
 
@@ -80,44 +80,32 @@
 
 ## Local Agent Context
 
-- Use `.agents-local` in the project root for agent context files that must stay local and git-untracked, such as personal notes, plans and scratch context.
+- Use `.agents-local` in the repo root for agent context files that must stay local and git-untracked, such as personal notes, plans and scratch context.
 - Add `.agents-local` to `.gitignore`.
 - Don't put shared or team-facing instructions there. Those belong in the repo's AGENTS.md or docs.
 - Read it at the start of work in a repo, if it exists.
 
-## Review Checklist
+## Reviewing a repo
 
 - Run it when a repo is first set up and when I ask for a review or audit. Don't run it on every small change.
-- Check each of these:
-  - A dev tool such as a formatter or linter exists for a language not used in the repo.
-  - A language used in the repo has no formatter or linter, and no note saying none exists.
-  - More than one dev env manager is present.
-  - CI or hooks call raw tools instead of Taskfile tasks.
-  - A mandatory task is missing.
-  - Editorconfig or docs/style-guide.md is missing.
-  - A vulnerability scanner is missing, or `scan` doesn't run all of them.
-  - The commit-msg hook is missing.
-  - `.tmp` is not in `.gitignore` or the tool excludes.
-  - A workflow has an unpinned action, no `permissions`, no `timeout-minutes`, or secrets in a job that runs PR code.
-  - The default branch has no protection, or `flake.lock` and other lockfiles are not committed.
+- Check the repo against every rule in Dev Environment, Repo Tooling, Taskfile and Temp Files, and against the `writing-ci-cd-pipelines` skill. Also check that no dev tool exists for a language the repo doesn't use, and that lockfiles such as `flake.lock` are committed.
 - Report findings as numbered points. Don't fix anything without asking.
 
 ## Tool Choices
 
-- Prefer tools written in Rust or Go. Fall back to others only when no fast equivalent exists, for example pytest, bats, shellcheck and semgrep.
+- Prefer tools written in Rust or Go. Fall back to others only when no Rust or Go tool does the job, for example pytest, bats, shellcheck and semgrep.
 - Dev env manager, in priority order:
   1. nix flakes.
   2. devbox by jetify.
   3. devcontainer.
 - Task runner: Taskfile.dev.
-- Git hooks: lefthook.
-- Formatter runner: treefmt, so `task fmt` is one command for every language.
+- Git hooks and formatter runner: hk, so `task fmt` is one command for every language.
 - Spell check: typos.
 - Commit messages: Conventional Commits, written with the writing-commit-messages skill and verified by cocogitto (`cog verify`). Cocogitto also generates changelogs.
 - Vulnerability scanners: osv-scanner for dependencies, gitleaks for secrets, semgrep for SAST, trivy for containers and IaC.
 - Per language:
   - GitHub Actions: actionlint for syntax, zizmor (`--offline`) for security.
-  - JSON, JS, TS: Biome for format and lint (oxlint is an alternative linter), Bun for packages and tests, tsc for type checks (TypeScript 7+, the native Go compiler).
+  - JSON, JS, TS: Biome for format and lint (oxlint is an alternative linter), Bun for packages and tests, tsc, the native Go compiler, for type checks.
   - Markdown: `rumdl fmt` then dprint to format (rumdl fixes structure, dprint sets the layout), rumdl to lint.
   - Nix: use flakes, alejandra to format, statix and deadnix to lint, `nix flake check` to test.
   - Python: uv, ruff and ty, with pytest for tests.
