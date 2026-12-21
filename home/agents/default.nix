@@ -6,6 +6,7 @@
     skills = [
         "building-gantt-plans"
         "building-leave-trackers"
+        "managing-dev-environments"
         "writing-ci-cd-pipelines"
         "writing-code"
         "writing-commit-messages"

@@ -57,7 +57,7 @@ BREAKING CHANGE: `--old` is removed, use `--new`.
 1. Read the staged diff, or the working tree diff if nothing is staged. Make each commit one coherent change: if the diff mixes unrelated changes, say so and suggest splitting.
 2. Pick the type, scope and description.
 3. If the repo has a verifier (cocogitto `cog verify`, commitlint), validate the message before presenting it.
-4. When asked for a message, output only the message. If the impact is unclear, give two options and the consequence of each.
+4. When asked for a message, output only the message. If the impact is unclear, give options and the consequence of each.
 
 ## Commit safety rules
 

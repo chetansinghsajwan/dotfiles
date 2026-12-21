@@ -31,9 +31,8 @@
 
 - These rules are for my repos. In repos I don't own, follow their conventions.
 - Scale to repo size. A repo with one language and no CI/CD pipeline is small, and needs only the dev env, editorconfig, a formatter and a Taskfile with `fmt`. The rules below apply in full to every other repo.
-- Keep one dev env manager per repo. If a repo already has one, keep it and don't add a second.
-- Pick the manager by the priority in Tool Choices. Drop to the next only when the higher one doesn't fit, for example devbox if the team is not on Nix, devcontainer if the repo must run in Codespaces.
-- Use the dev env wherever dev tools are needed, including CI/CD.
+- Run every dev tool inside the repo's dev env, including in CI/CD, and keep one dev env manager per repo.
+- Use the managing-dev-environments skill to write, update or review the dev env, and for the Nix tools.
 
 ## Repo Tooling
 
@@ -94,20 +93,15 @@
 ## Tool Choices
 
 - Prefer tools written in Rust or Go. Fall back to others only when no Rust or Go tool does the job, for example bats, shellcheck and semgrep.
-- Dev env manager, in priority order:
-  1. nix flakes.
-  2. devbox by jetify.
-  3. devcontainer.
 - Task runner: Taskfile.dev.
 - Git hooks and formatter runner: hk, so `task fmt` is one command for every language.
 - Spell check: typos.
 - Commit messages: Conventional Commits, written with the writing-commit-messages skill and verified by cocogitto (`cog verify`). Cocogitto also generates changelogs.
 - Vulnerability scanners: osv-scanner for dependencies, gitleaks for secrets, semgrep for SAST, trivy for containers and IaC.
-- Per language:
+- Per language (Python, Rust and Nix tools are in the writing-python, writing-rust and managing-dev-environments skills):
   - GitHub Actions: actionlint for syntax, zizmor (`--offline`) for security.
   - JSON, JS, TS: Biome for format and lint (oxlint is an alternative linter), Bun for packages and tests, tsc, the native Go compiler, for type checks.
   - Markdown: `rumdl fmt` then dprint to format (rumdl fixes structure, dprint sets the layout), rumdl to lint.
-  - Nix: use flakes, alejandra to format, statix and deadnix to lint, `nix flake check` to test.
   - Shell: shfmt to format, shellcheck to lint, bats for tests.
   - TOML: taplo to format and lint.
   - YAML: yamlfmt to format. No linter.
