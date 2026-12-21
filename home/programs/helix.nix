@@ -91,15 +91,16 @@ in {
                     popup-border = "all";
 
                     # The clipboard goes through `cb` (the Windows clipboard on WSL, the system one
-                    # elsewhere), so every yank also lands in its history.
+                    # elsewhere), so every yank also lands in its history. Helix names the commands
+                    # from its side: `yank` reads the clipboard, `paste` writes it.
                     clipboard-provider.custom = {
                         yank = {
                             command = "cb";
-                            args = ["copy"];
+                            args = ["paste"];
                         };
                         paste = {
                             command = "cb";
-                            args = ["paste"];
+                            args = ["copy"];
                         };
                     };
 
