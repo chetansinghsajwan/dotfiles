@@ -1,6 +1,6 @@
 ---
 name: writing-http
-description: Writes, changes and reviews HTTP servers, HTTP clients and request handlers, including endpoint design, status codes, error responses, validation, authentication, timeouts, retries and shutdown. Use when building or reviewing a REST or JSON API, a route or handler, middleware, a webhook receiver, or code that sends HTTP requests. Language style is in the writing-code, writing-python and writing-rust skills.
+description: Writes, changes and reviews HTTP servers, HTTP clients and request handlers, including endpoint design, status codes, error responses, validation, authentication, timeouts, retries and shutdown. Use when building or reviewing a REST or JSON API, a route or handler, middleware, a webhook receiver, or code that sends HTTP requests. General logging rules are in the writing-logging skill. Language style is in the writing-code, writing-python and writing-rust skills.
 ---
 
 # Writing HTTP

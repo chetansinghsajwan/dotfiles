@@ -11,6 +11,7 @@
         "writing-code"
         "writing-commit-messages"
         "writing-http"
+        "writing-logging"
         "writing-python"
         "writing-rust"
         "writing-skills"
