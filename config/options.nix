@@ -278,6 +278,11 @@ in {
                 default = false;
                 description = "Enable the GUI code editors (vscode, zed). Needs gui and dev.";
             };
+            rtk = mkOption {
+                type = types.bool;
+                default = true;
+                description = "Enable rtk, which condenses command output for Claude Code, Codex and Copilot.";
+            };
         };
 
         shell = {
