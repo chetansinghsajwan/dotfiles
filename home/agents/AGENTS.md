@@ -93,7 +93,7 @@
 
 ## Tool Choices
 
-- Prefer tools written in Rust or Go. Fall back to others only when no Rust or Go tool does the job, for example pytest, bats, shellcheck and semgrep.
+- Prefer tools written in Rust or Go. Fall back to others only when no Rust or Go tool does the job, for example bats, shellcheck and semgrep.
 - Dev env manager, in priority order:
   1. nix flakes.
   2. devbox by jetify.
@@ -108,8 +108,6 @@
   - JSON, JS, TS: Biome for format and lint (oxlint is an alternative linter), Bun for packages and tests, tsc, the native Go compiler, for type checks.
   - Markdown: `rumdl fmt` then dprint to format (rumdl fixes structure, dprint sets the layout), rumdl to lint.
   - Nix: use flakes, alejandra to format, statix and deadnix to lint, `nix flake check` to test.
-  - Python: uv, ruff and ty, with pytest for tests.
-  - Rust: rustfmt, clippy, cargo-nextest, and cargo-deny for dependency audit.
   - Shell: shfmt to format, shellcheck to lint, bats for tests.
   - TOML: taplo to format and lint.
   - YAML: yamlfmt to format. No linter.

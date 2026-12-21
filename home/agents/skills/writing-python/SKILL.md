@@ -1,11 +1,15 @@
 ---
 name: writing-python
-description: Sets Python style rules for call arguments, type checking, docstrings and imports. Use when writing, editing or reviewing Python code. General naming, comment and layout rules are in the writing-code skill.
+description: Sets the Python tools (uv, ruff, ty, pytest) and style rules for call arguments, type checking, docstrings and imports. Use when writing, editing, testing or reviewing Python code, or setting up a Python repo. General naming, comment and layout rules are in the writing-code skill.
 ---
 
 # Writing Python
 
 If a repo has its own Python conventions (docs/style-guide.md, pyproject.toml, ruff config), read them first and follow them where they conflict.
+
+## Choosing tools
+
+- Manage packages with uv, format and lint with ruff, check types with ty and test with pytest.
 
 ## Passing call arguments
 

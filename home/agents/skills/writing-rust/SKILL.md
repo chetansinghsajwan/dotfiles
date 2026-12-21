@@ -1,11 +1,15 @@
 ---
 name: writing-rust
-description: States Rust naming rules (casing, conversions, getters, iterators, Cargo features, word order) and rules for lint suppression and assertions. Use when writing, editing, naming or reviewing Rust code. General naming, comment and layout rules are in the writing-code skill.
+description: States the Rust tools (rustfmt, clippy, cargo-nextest, cargo-deny), naming rules (casing, conversions, getters, iterators, Cargo features, word order) and rules for lint suppression and assertions. Use when writing, editing, naming, testing or reviewing Rust code, or setting up a Rust repo. General naming, comment and layout rules are in the writing-code skill.
 ---
 
 # Writing Rust
 
 If a repo has its own Rust conventions (docs/style-guide.md, clippy or rustfmt config), read them first and follow them where they conflict. The general naming rules live in the `writing-code` skill. This skill adds the Rust-specific ones, taken from the naming chapter of the Rust API Guidelines (<https://rust-lang.github.io/api-guidelines/naming.html>).
+
+## Choosing tools
+
+- Format with rustfmt, lint with clippy, test with cargo-nextest and audit dependencies with cargo-deny.
 
 ## Casing (C-CASE)
 
