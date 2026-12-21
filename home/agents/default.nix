@@ -9,6 +9,7 @@
         "writing-ci-cd-pipelines"
         "writing-code"
         "writing-commit-messages"
+        "writing-http"
         "writing-python"
         "writing-rust"
         "writing-skills"
