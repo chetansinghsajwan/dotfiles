@@ -31,6 +31,11 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
+        # The agent skills, linked by its Home Manager module.
+        agents = {
+            url = "github:chetansinghsajwan/agents";
+        };
+
         # Splits cargo builds into a cached dependency build and our code.
         crane.url = "github:ipetkov/crane";
 
@@ -52,11 +57,13 @@
         stylix,
         caelestia-shell,
         lpkgs,
+        agents,
         ...
     }: let
         homeImports = [
             ./home.nix
             config.modules.default
+            agents.homeModules.default
         ];
 
         extraSpecialArgs = {

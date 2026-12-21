@@ -1,5 +1,20 @@
 {
   "nodes": {
+    "agents": {
+      "locked": {
+        "lastModified": 1797865885,
+        "narHash": "sha256-7hekP5AoaabOi4YAaeXK8fksLGmohOlDVbhZSkxxbUs=",
+        "owner": "chetansinghsajwan",
+        "repo": "agents",
+        "rev": "2d60ec289ed4d67a52a6376e6a62d73c5599b0a7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "chetansinghsajwan",
+        "repo": "agents",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -315,6 +330,7 @@
     },
     "home": {
       "inputs": {
+        "agents": "agents",
         "caelestia-shell": "caelestia-shell",
         "config": [
           "config"
