@@ -16,8 +16,9 @@ in {
 
         # Only when kanata is scoped (hosts/shared/kanata/default.nix) and this user has it:
         # their session runs the system service, so it stops at logout and never runs for
-        # users without it.
-        (lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && who.scoped && enabled) {
+        # users without it. Not on WSL: kanata runs on Windows there, and the host has no
+        # kanata-main service to start.
+        (lib.mkIf (pkgs.stdenv.hostPlatform.isLinux && !config.dotfiles.system.isWsl && who.scoped && enabled) {
             systemd.user.services.kanata = {
                 Unit.Description = "Run kanata for this user's session";
                 Install.WantedBy = ["default.target"];
