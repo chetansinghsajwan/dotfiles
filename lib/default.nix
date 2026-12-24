@@ -128,12 +128,13 @@
                     prevChar = c;
                 };
 
-        result = lib.foldl' step {
-            words = [];
-            cur = "";
-            prevChar = "";
-        }
-        chars;
+        result =
+            lib.foldl' step {
+                words = [];
+                cur = "";
+                prevChar = "";
+            }
+            chars;
     in
         result.words
         ++ (

@@ -10,16 +10,17 @@
     # ("Path escapes plugin directory") because the Home Manager wrapper links `hooks/` back to
     # the store source. The hooks are inlined into the manifest instead. The `claude-band.json`
     # task-board module, which holds the optional webhook, is dropped.
-    ponytail = pkgs.runCommand "ponytail" {
-        nativeBuildInputs = [pkgs.jq];
-    } ''
-        cp -r ${ponytailSrc} $out
-        chmod -R u+w $out
+    ponytail =
+        pkgs.runCommand "ponytail" {
+            nativeBuildInputs = [pkgs.jq];
+        } ''
+            cp -r ${ponytailSrc} $out
+            chmod -R u+w $out
 
-        jq --slurpfile hooks ${ponytailSrc}/hooks/claude-codex-hooks.json \
-            '.hooks = $hooks[0].hooks | del(.types)' \
-            ${ponytailSrc}/.claude-plugin/plugin.json > $out/.claude-plugin/plugin.json
-    '';
+            jq --slurpfile hooks ${ponytailSrc}/hooks/claude-codex-hooks.json \
+                '.hooks = $hooks[0].hooks | del(.types)' \
+                ${ponytailSrc}/.claude-plugin/plugin.json > $out/.claude-plugin/plugin.json
+        '';
 in {
     programs.claude-code = {
         # Plugins are loaded from the Nix store and pinned by commit, so they are on in every

@@ -8,21 +8,22 @@
     isLinux = cfg.system.isLinux;
     isDarwin = cfg.system.isDarwin;
 in {
-    users.users = lib.mapAttrs (
-        _name: u:
-            {
-                home =
-                    if isDarwin
-                    then "/Users/${u.homeDir}"
-                    else "/home/${u.homeDir}";
-                shell = pkgs.${cfg.shell.program};
-            }
-            // lib.optionalAttrs isLinux {
-                isNormalUser = true;
-                inherit (u) extraGroups;
-            }
-    )
-    cfg.users;
+    users.users =
+        lib.mapAttrs (
+            _name: u:
+                {
+                    home =
+                        if isDarwin
+                        then "/Users/${u.homeDir}"
+                        else "/home/${u.homeDir}";
+                    shell = pkgs.${cfg.shell.program};
+                }
+                // lib.optionalAttrs isLinux {
+                    isNormalUser = true;
+                    inherit (u) extraGroups;
+                }
+        )
+        cfg.users;
 
     programs =
         {
