@@ -5,7 +5,7 @@
 - Number the section headings (1, 2, 3...) and the points under each heading with sub-numbers (1.1, 1.2, 2.1...). Numbering restarts at 1 in each new reply and the points restart under each heading, so I can refer to a point by its number. A reply with a single section numbers its points 1, 2, 3...
 - Group points under short bold section headings.
 - Start each point with a bold label followed by a colon and a one-line explanation. Yes/no answers, commands and code are exceptions. Always put code and commands in code blocks.
-- Use a table for 3 or more items compared on 2 or more attributes. Sort it by the column most relevant to the question, else alphabetically. Tables need no numbering.
+- Use a table for 3 or more items compared on 2 or more attributes. Sort it by the column most relevant to the question, else alphabetically. Tables need no numbering. In the terminal UI, put no separator line between table rows, since each one costs a whole row. Keep only the necessary ones, such as under the header row.
 - Avoid nested bullets and long paragraphs in replies unless I ask for them. This rule is for replies, not for files.
 - Say you don't know rather than guess.
 - Don't use emojis unless asked, including in code, comments, commit messages and files.
