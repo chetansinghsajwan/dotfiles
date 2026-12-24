@@ -64,6 +64,9 @@ in {
                 # Stylix's rofi module still sets the old `programs.rofi.font` (a deprecation warning), and rofi is not used here.
                 rofi.enable = false;
 
+                # nixpkgs removed wayprompt; Stylix's target now fails evaluation when enabled.
+                wayprompt.enable = false;
+
                 zed = {
                     fonts.override = {
                         sizes = {
