@@ -10,7 +10,7 @@
     };
 
     inputs = {
-        # Include git submodules (pkgs/tuikit, pkgs/helix-improved) in this flake's source.
+        # Include git submodules (pkgs/tuikit, pkgs/helix-improved, pkgs/agents) in this flake's source.
         self.submodules = true;
 
         nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";

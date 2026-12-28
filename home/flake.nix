@@ -31,9 +31,10 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
 
-        # The agent skills, linked by its Home Manager module.
+        # The agent skills (the pkgs/agents submodule), linked by its Home Manager module.
         agents = {
-            url = "github:chetansinghsajwan/agents";
+            url = "path:../pkgs/agents";
+            inputs.nixpkgs.follows = "nixpkgs";
         };
 
         # Splits cargo builds into a cached dependency build and our code.

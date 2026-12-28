@@ -2,23 +2,24 @@
   "nodes": {
     "agents": {
       "inputs": {
-        "nixpkgs": "nixpkgs",
+        "nixpkgs": [
+          "home",
+          "nixpkgs"
+        ],
         "nixpkgs-semgrep": "nixpkgs-semgrep",
         "whetstone": "whetstone"
       },
       "locked": {
-        "lastModified": 1798114076,
-        "narHash": "sha256-6V2HDWaVhvsdQwOYRdJaLew/TzFELkuiNwinYjSyXpA=",
-        "owner": "chetansinghsajwan",
-        "repo": "agents",
-        "rev": "34a8fbd394709c6c92738048967e36ae6ab3a1d7",
-        "type": "github"
+        "path": "../pkgs/agents",
+        "type": "path"
       },
       "original": {
-        "owner": "chetansinghsajwan",
-        "repo": "agents",
-        "type": "github"
-      }
+        "path": "../pkgs/agents",
+        "type": "path"
+      },
+      "parent": [
+        "home"
+      ]
     },
     "base16": {
       "inputs": {
@@ -666,22 +667,6 @@
         "type": "github"
       }
     },
-    "nixpkgs_2": {
-      "locked": {
-        "lastModified": 1797460341,
-        "narHash": "sha256-NxW4dvb9hbBje56jymYsBWiG0ychvcbDJknuLDnO7zE=",
-        "owner": "nixos",
-        "repo": "nixpkgs",
-        "rev": "23bf3288d87fd6d46b0f2ef6e7050b770839f5d6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "nixos",
-        "ref": "nixos-unstable",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nur": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -769,7 +754,7 @@
         "nixos": "nixos",
         "nixos-honor-m3": "nixos-honor-m3",
         "nixos-wsl": "nixos-wsl",
-        "nixpkgs": "nixpkgs_2",
+        "nixpkgs": "nixpkgs",
         "nixpkgs-semgrep": "nixpkgs-semgrep_3"
       }
     },

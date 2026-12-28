@@ -4,3 +4,6 @@
 [submodule "pkgs/helix-improved"]
 	path = pkgs/helix-improved
 	url = https://github.com/chetansinghsajwan/helix-improved
+[submodule "agents"]
+	path = pkgs/agents
+	url = https://github.com/chetansinghsajwan/agents.git
